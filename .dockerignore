@@ -1,0 +1,11 @@
+.git
+.env*
+.local
+.venv
+**/__pycache__
+**/*.onnx
+**/*.pt
+**/*.sqlite*
+artifacts
+docs
+.github

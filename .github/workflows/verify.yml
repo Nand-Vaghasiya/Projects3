@@ -48,6 +48,9 @@ jobs:
           echo "b99fed37bae1d111ddb622a0ef9077d42918a4daebd4a0bffbd8faaba273f246  $PPE_ONNX" | sha256sum -c -
           python -m ppe_chronicle.onnx_detector
           curl -fLsS --retry 2 --max-time 200 https://github.com/ultralytics/assets/releases/download/v0.0.0/construction-ppe.zip -o /tmp/validation.zip
+          export PERSON_ONNX=/tmp/person.onnx
+          curl -fsSL --retry 2 --max-time 120 https://huggingface.co/opencv/object_detection_yolox/resolve/main/object_detection_yolox_2022nov.onnx -o "$PERSON_ONNX"
+          echo "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063  $PERSON_ONNX" | sha256sum -c -
           python -m ppe_chronicle.benchmark /tmp/validation.zip
   browser:
     runs-on: ubuntu-latest
@@ -65,6 +68,7 @@ jobs:
           sudo apt-get install -y tesseract-ocr fonts-dejavu-core poppler-utils ffmpeg
           pip install -q -r requirements.txt playwright
           python -m playwright install --with-deps chromium
+      - run: python check.py
       - run: python browser_checks.py
       - uses: actions/upload-artifact@v6
         if: always()

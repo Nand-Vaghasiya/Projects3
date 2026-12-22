@@ -1,4 +1,5 @@
 """Pixel analysis. The diagram renderer never passes labels to the detector."""
+import os
 import subprocess
 import time
 import numpy as np
@@ -91,7 +92,7 @@ def scan(path,synthetic):
         if not weights().exists():
             raise ValueError("Install compatible PPE_ONNX weights to process external footage.")
         frames=[assign(infer(im)) for im in video]
-        model="YOLOv8m · ONNX"
+        model="YOLOv8m + YOLOX" if os.getenv("PERSON_ONNX") else "YOLOv8m · ONNX"
     track(frames,FPS)
     return dict(frames=frames,model=model,fps=FPS,width=W,height=H,
                 analysis_fps=round(len(video)/(time.perf_counter()-then),1),synthetic=synthetic)

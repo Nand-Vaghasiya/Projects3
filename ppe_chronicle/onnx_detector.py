@@ -52,8 +52,12 @@ def infer(rgb, confidence=.38):
             coords=[max(0,float(l)),max(0,float(t)),min(w,float(l+a)),min(h,float(t+b))]
             if coords[2]>coords[0] and coords[3]>coords[1]:
                 output.append((name,coords,float(scores[mask][idx])))
+    if os.getenv("PERSON_ONNX"):
+        from .person import people
+        output=[d for d in output if d[0]!="person"]+people(rgb)
     return output
 
 
 if __name__=="__main__":
+    print("Model classes",session().get_modelmeta().custom_metadata_map.get("names"))
     print("PPE detector",session().get_outputs()[0].shape, infer(np.full((360,640,3),127,np.uint8)))

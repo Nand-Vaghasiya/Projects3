@@ -1,0 +1,23 @@
+x-app: &app
+  build: .
+  init: true
+  restart: "no"
+services:
+  drawings:
+    <<: *app
+    ports: ["127.0.0.1:8211:8000"]
+    volumes: ["drawings:/workspace"]
+  video:
+    <<: *app
+    command: ["python","-m","uvicorn","ppe_chronicle.app:app","--host","0.0.0.0"]
+    ports: ["127.0.0.1:8212:8000"]
+    volumes: ["video:/workspace"]
+  specifications:
+    <<: *app
+    command: ["python","-m","uvicorn","revisionquay.app:app","--host","0.0.0.0"]
+    ports: ["127.0.0.1:8213:8000"]
+    volumes: ["specifications:/workspace"]
+volumes:
+  drawings:
+  video:
+  specifications:

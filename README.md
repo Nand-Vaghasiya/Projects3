@@ -1,5 +1,51 @@
-# Projects3
+# Engineering AI applications
 
-Engineering applications for drawing review, video analysis and document retrieval. The initial build checks CPU model training, inference and the drawing API. The sample data is fictional.
+Three working prototypes for drawing inspection, video review and specification search. Each has its own FastAPI application, browser interface, local SQLite store and evaluation script.
+
+| [ValveLoom](valveloom/) | [PPE Chronicle](ppe_chronicle/) | [RevisionQuay](revisionquay/) |
+| --- | --- | --- |
+| [![Drawing](docs/valveloom.png)](valveloom/) | [![Incident timeline](docs/ppe_chronicle.png)](ppe_chronicle/) | [![Specification](docs/revisionquay.png)](revisionquay/) |
+| Reconcile detected components with a register and export preliminary counts. | Track equipment and zone events. Replay, review and export evidence. | Compare revisions and retrieve cited clauses from current releases. |
+
+## Run locally
+
+Use Docker Compose from the repository root. The default examples need no external model, API key or paid service.
+
+```sh
+docker compose up --build
+```
+
+Open [ValveLoom](http://127.0.0.1:8211), [PPE Chronicle](http://127.0.0.1:8212) or [RevisionQuay](http://127.0.0.1:8213). Append /docs to explore the APIs. Send the header `X-Local: review` on writes.
+
+For native Python, use a Python 3.12 virtual environment with FFmpeg, Poppler utilities, Tesseract English and DejaVu fonts. On Ubuntu install `ffmpeg poppler-utils tesseract-ocr tesseract-ocr-eng fonts-dejavu-core`.
+
+```sh
+python -m pip install -r requirements.txt
+python check.py
+python -m uvicorn valveloom.app:app --port 8211
+```
+
+Use a separate terminal for each additional service. See the individual project pages for launch commands. Keep services on loopback. Use only trusted non-sensitive material. Native data persists in .local unless WORK_HOME is set. Docker stores data on separate named volumes.
+
+## Optional CPU models
+
+```sh
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r models.txt
+python -m valveloom.train
+python -m ppe_chronicle.train
+```
+
+The two training scripts generate their own data and store weights locally. The video CNN is for illustrative clips only. External footage requires authorized detection weights. RevisionQuay can run local transformers or use an explicitly configured Azure endpoint. Check [third-party notices](THIRD_PARTY.md) before using external models.
+
+## Verification
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python browser_checks.py
+```
+
+The browser script uses ports 8211–8213 and temporary databases. Stop running demos on those ports first. [Automated runs](https://github.com/Nand-Vaghasiya/Projects3/actions) include the model checks.
 
 [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY.md)
