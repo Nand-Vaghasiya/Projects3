@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RevisionQuay · Specification desk</title><link rel="stylesheet" href="/ui/base.css"><script defer src="/ui/base.js"></script><script defer src="/desk.js"></script></head>
+<body class="query"><header><nav><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2" aria-hidden="true"><path d="M6 3h15l6 6v20H6zM20 3v8h7M10 16h13M10 21h9"/></svg>RevisionQuay</div><small>Local workspace</small><a target="_blank" rel="noopener" href="/docs">API reference ↗</a></nav></header>
+<main><div class="spread"><div><div class="kicker">Engineering documents</div><h1>Specification desk</h1></div><div class="tools"><button id="compare">Compare revisions</button><button class="primary" id="add">Register issue</button></div></div>
+<div class="metrics" id="metrics"></div>
+<div class="grid"><div class="stack">
+<form id="query" class="card stack">
+<div class="spread"><label class="kicker" for="q">Ask about a requirement</label><span class="pill" id="mode"></span></div>
+<textarea id="q" rows="2" maxlength="400" required minlength="2" style="resize:vertical;font:21px/1.4 Georgia,serif">Which form is required for drawing transmittals?</textarea>
+<div class="spread"><select style="max-width:260px" id="scope" aria-label="Document scope"></select><button class="primary" id="ask">Search releases</button></div>
+<div id="queries" class="tools"><button type="button">Valve register entry</button><button type="button">Inspection photographs</button><button type="button">Vendor handover packages</button></div>
+<small id="privacy"></small></form>
+<div id="response" class="card stack" aria-live="polite"></div>
+<div class="spread"><h2>Source clauses</h2><button class="plain" id="download">Save evidence ↓</button></div>
+<div class="stack" id="evidence"></div>
+</div>
+<aside class="card stack"><div class="spread"><h2>Document register</h2><span class="pill" id="num"></span></div>
+<div class="tabs"><button class="active" id="library">Issues</button><button id="recent">Session history</button></div>
+<div id="items" class="stack"></div><small>Only the highest released revision of each document is searchable. Drafts and older versions remain available here for comparison.</small></aside>
+</div>
+<dialog id="dialog" style="width:min(760px,95%)"><div class="spread"><h2 id="modalTitle"></h2><button data-close>Close</button></div><div style="margin-top:18px" id="content" class="stack"></div></dialog>
+<dialog id="upload"><form id="register" class="stack"><div class="spread"><h2>Register issue</h2><button type="button" data-close>Close</button></div>
+<small>Each line becomes a clause. Keep numbers such as 1.1 stable across revisions. Releases are immutable in this local catalog.</small>
+<label>Document code<input name="code" placeholder="ENG-24" required maxlength="25" pattern="[A-Z][A-Z0-9\-]{1,24}"></label>
+<label>Title<input name="title" required minlength="2" maxlength="90"></label>
+<label>Revision<input type="number" min="1" max="9999" value="1" name="rev" required></label>
+<label>State<select name="state"><option>draft</option><option>released</option></select></label>
+<label>Text PDF, TXT or Markdown<input name="file" type="file" accept=".txt,.md,.pdf" required></label>
+<button class="primary" id="submit">Save issue</button></form></dialog>
+<footer>Fictional specifications · Verify any answer in the cited issue. Local, single-user workspace.</footer></main><div id="message" role="status"></div></body></html>

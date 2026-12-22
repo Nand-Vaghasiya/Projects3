@@ -9,7 +9,7 @@ from .catalog import passages
 
 
 def terms(s):
-    skip=ENGLISH_STOP_WORDS | {"required","require","requires","need","needed","long","does","did","days","use","must","should","tell","include","includes","formally"}
+    skip=(ENGLISH_STOP_WORDS - {"name"}) | {"required","require","requires","need","needed","long","does","did","days","use","must","should","tell","include","includes","formally"}
     for w in re.findall(r"[a-z0-9]+",s.lower()):
         if w not in skip and len(w)>1:
             yield w[:-1] if len(w)>4 and w.endswith("s") else w

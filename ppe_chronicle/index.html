@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PPE Chronicle · Incident review</title><link rel="stylesheet" href="/ui/base.css"><script defer src="/ui/base.js"></script><script defer src="/desk.js"></script></head>
+<body class="video"><header><nav><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2" aria-hidden="true"><path d="M3 11V4h7m12 0h7v7m0 10v7h-7m-12 0H3v-7M7 18a9 9 0 0 1 18 0m-20 0h22M14 9v5m4-5v5"/></svg>PPE Chronicle</div><small>Local workspace</small><a target="_blank" rel="noopener" href="/docs">API reference ↗</a></nav></header>
+<main><div class="spread"><div><div class="kicker">Protective equipment · video</div><h1>Incident review</h1></div><div class="tools"><button id="demo">Sample clip</button><button id="open" class="primary">Import MP4</button><button id="export">Export report ↓</button></div></div>
+<div class="metrics" id="metrics">Encoding and analyzing synthetic clip…</div>
+<div class="grid" hidden id="panel"><div class="stack">
+<div class="card stack"><div class="spread"><h2 id="title">Camera 01</h2><span id="engine" class="pill"></span></div>
+<div class="board"><video id="clip" muted playsinline preload="auto"></video><canvas id="overlay" width="800" height="450"></canvas></div>
+<div class="row"><button id="play">Play</button><input style="flex:1;min-width:105px" id="seek" aria-label="Timeline" type="range" value="0" step="1" min="0" max="71"><time id="time"></time><button id="still">Frame ↓</button></div>
+<div class="spread"><small id="speed"></small><button class="plain" id="erase">Delete clip and decisions</button></div></div>
+<form class="card stack" id="policy"><div class="spread"><h2>Event rules</h2><button id="apply">Recalculate</button></div>
+<div class="row"><label style="flex:1">Left boundary (%)<input type="number" id="left" min="0" max="99" required></label><label style="flex:1">Right boundary (%)<input type="number" id="right" min="1" max="100" required></label>
+<label style="flex:1">Dwell time (s)<input type="number" step=".25" min=".25" max="10" id="duration" required></label></div>
+<small>The shaded zone uses the bottom center of each track. Only continuous observations count. Uncertain equipment is excluded.</small></form>
+</div><aside class="stack"><div class="card stack"><div class="spread"><h2>Event timeline</h2><span id="pending" class="warn"></span></div><div id="events" class="stack scroll"></div></div>
+<form id="review" class="card stack"><h2>Review decision</h2><p id="context" class="muted"></p><label>Assessment<select id="verdict"><option>Uncertain</option><option>Confirmed</option><option>False positive</option></select></label>
+<label>Review note<input id="note" maxlength="180" placeholder="What did you observe?"></label>
+<button class="primary" id="save">Record decision</button></form>
+<small>Use for retrospective review only. A clear frame does not establish safe conditions.</small></aside></div>
+<dialog id="dialog"><form id="upload" class="stack"><div class="spread"><h2>Import video</h2><button type="button" data-close>Close</button></div>
+<p id="model"></p><p>Use authorized, non-sensitive fast-start MP4 footage only. The first 15 seconds are stored locally without audio.</p>
+<label>MP4 · up to 24 MB<input type="file" name="clip" accept="video/mp4" required></label><button class="primary" id="run">Analyze clip</button></form></dialog>
+<footer>Local prototype · The animated sample uses a separate classifier for illustrations. It cannot measure field accuracy.</footer></main><div id="message" role="status"></div></body></html>

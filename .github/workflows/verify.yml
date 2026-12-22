@@ -39,7 +39,7 @@ jobs:
         run: |
           python -m revisionquay.models
           EMBEDDINGS=minilm GENERATOR=flan python -m revisionquay.evaluate
-      - name: Check optional PPE adapter on a blank frame
+      - name: Validate optional PPE detector on Construction-PPE
         if: always()
         env:
           PPE_ONNX: /tmp/hexmon-ppe.onnx
@@ -47,3 +47,28 @@ jobs:
           curl -fsSL --retry 2 --max-time 120 https://huggingface.co/Hexmon/vyra-yolo-ppe-detection/resolve/08895b33d95d2587423ebe4f7c1b9c41beebd642/best.onnx -o "$PPE_ONNX"
           echo "b99fed37bae1d111ddb622a0ef9077d42918a4daebd4a0bffbd8faaba273f246  $PPE_ONNX" | sha256sum -c -
           python -m ppe_chronicle.onnx_detector
+          curl -fLsS --retry 2 --max-time 200 https://github.com/ultralytics/assets/releases/download/v0.0.0/construction-ppe.zip -o /tmp/validation.zip
+          python -m ppe_chronicle.benchmark /tmp/validation.zip
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_THREAD_LIMIT: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y tesseract-ocr fonts-dejavu-core poppler-utils ffmpeg
+          pip install -q -r requirements.txt playwright
+          python -m playwright install --with-deps chromium
+      - run: python browser_checks.py
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: previews
+          path: artifacts/*.png
+          retention-days: 5
