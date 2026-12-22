@@ -7,6 +7,8 @@ Three working prototypes for drawing inspection, video review and specification 
 | [![Drawing](docs/valveloom.png)](valveloom/) | [![Incident timeline](docs/ppe_chronicle.png)](ppe_chronicle/) | [![Specification](docs/revisionquay.png)](revisionquay/) |
 | Reconcile detected components with a register and export preliminary counts. | Track equipment and zone events. Replay, review and export evidence. | Compare revisions and retrieve cited clauses from current releases. |
 
+[Test results](https://github.com/Nand-Vaghasiya/Projects3/actions/runs/51023469290) · [Evaluation and known failures](docs/evaluation.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY.md)
+
 ## Run locally
 
 Use a recent Git client with SHA-256 repository support or [download the ZIP](https://github.com/Nand-Vaghasiya/Projects3/archive/refs/heads/main.zip). Run Docker Compose from the extracted root. The default examples need no external model, API key or paid service.
@@ -40,7 +42,7 @@ python -m ppe_chronicle.train
 
 The two training scripts generate their own data and store weights locally. The video CNN is for illustrative clips only. External footage requires authorized detection weights. RevisionQuay can run local transformers or use an explicitly configured Azure endpoint. Check [third-party notices](THIRD_PARTY.md) before using external models.
 
-## Verification
+## Automated verification
 
 ```sh
 python -m pip install playwright
@@ -50,9 +52,9 @@ python browser_checks.py
 
 The browser script uses ports 8211–8213 and temporary databases. Stop running demos on those ports first. [Automated runs](https://github.com/Nand-Vaghasiya/Projects3/actions) include the model checks.
 
-[Results and limitations](docs/evaluation.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY.md)
+The verification suite includes 27 automated tests, three desktop browser workflows with narrow-screen checks, and a Docker Compose test that runs a sample request against each service.
 
-### What to verify first
+## What to try first
 
 1. **Drawing review.** Compare ST-103 with its register entry. Correct a value and inspect the exported workbook.
 2. **Video.** Jump to the vest event, mark it for review and raise the minimum duration to six seconds. External camera detection misses important events. See the [detector comparison](docs/evaluation.md#testing-the-optional-camera-adapter) before using any model.

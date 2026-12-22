@@ -35,3 +35,7 @@ The [training and validation job](https://github.com/Nand-Vaghasiya/Projects3/ac
 | Missing vest | 467 | 116 | 10 | 329 | 12 | 92.1% | 90.6% |
 
 This experiment uses known boxes on a different evaluation population. Its scores cannot replace the detector results or measure how many events a camera would catch. The 56 false helmet alerts illustrate why these scores remain advisory. When enabled, they are available for analysis in the JSON report only. A separate integration check sends an animated clip through both ONNX detectors and verifies the full 72-frame output.
+
+### Repeat run
+
+The [final model job](https://github.com/Nand-Vaghasiya/Projects3/actions/runs/51023469290/job/157529068954) reproduced the component, retrieval, ONNX and synthetic clip counts. The crop CNN varied slightly across runs despite the fixed seed. On the same 456 labeled helmet crops it returned 155 true positives, 57 false positives, 228 true negatives and 16 false negatives. On 467 labeled vest crops it returned 118 true positives, 13 false positives, 326 true negatives and 10 false negatives. Report the run and threshold alongside any result. These are repeated measurements on the same validation split.
