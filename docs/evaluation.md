@@ -22,3 +22,16 @@ The original [YOLOv8m check](https://github.com/Nand-Vaghasiya/Projects3/actions
 **Major limitation.** The gear model missed all labeled missing helmets and most missing vests on this sample. An empty timeline provides no assurance about compliance. The synthetic demo is useful for testing tracking, timing and the reviewer workflow. Field use would require a different model, representative validation, temporal annotations and expert review.
 
 To reproduce, set the two ONNX paths described in the [project notes](../ppe_chronicle/README.md) and run `python -m ppe_chronicle.benchmark /path/to/construction-ppe.zip`. Omit PERSON_ONNX for the first baseline. The evaluation script reads images in memory and reports only aggregate counts.
+
+## Separate crop-level CNN experiment
+
+The detector's missing-gear recall motivated a [second experiment](../ppe_chronicle/crops.py) with a three-block CNN trained from scratch. This time the input is a crop from a known person box. Labels come from nearby explicit gear or missing-gear annotations. An image can have multiple workers and uncertain assignments. Missing labels are masked in the loss.
+
+The [training and validation job](https://github.com/Nand-Vaghasiya/Projects3/actions/runs/51022736802/job/157526609637) used 1,920 training and 470 validation crops from the dataset's original splits. Positive means absence at threshold 0.50. The evaluation excludes unknown attributes.
+
+| Target | Labeled crops | TP | FP | TN | FN | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Missing helmet | 456 | 155 | 56 | 229 | 16 | 73.5% | 90.6% |
+| Missing vest | 467 | 116 | 10 | 329 | 12 | 92.1% | 90.6% |
+
+This experiment uses known boxes on a different evaluation population. Its scores cannot replace the detector results or measure how many events a camera would catch. The 56 false helmet alerts illustrate why these scores remain advisory. When enabled, they are available for analysis in the JSON report only. A separate integration check sends an animated clip through both ONNX detectors and verifies the full 72-frame output.

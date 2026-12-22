@@ -1,8 +1,9 @@
 """Loopback-only shell for three independent local workspaces."""
+
 import os
-from pathlib import Path
 import sqlite3
 from contextlib import contextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
@@ -32,13 +33,15 @@ def database(name):
 def upload(file, limit=4_000_000):
     data = file.file.read(limit + 1)
     if not 0 < len(data) <= limit:
-        raise HTTPException(422, f"Choose a nonempty file under {limit/1e6:g} MB.")
+        raise HTTPException(422, f"Choose a nonempty file under {limit / 1e6:g} MB.")
     return data
 
 
 def site(name, folder):
     app = FastAPI(title=name)
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
+    app.add_middleware(
+        TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
+    )
 
     @app.middleware("http")
     async def check(request, call_next):

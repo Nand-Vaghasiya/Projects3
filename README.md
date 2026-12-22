@@ -9,7 +9,7 @@ Three working prototypes for drawing inspection, video review and specification 
 
 ## Run locally
 
-Clone the repository and use Docker Compose from its root. The default examples need no external model, API key or paid service.
+Use a recent Git client with SHA-256 repository support or [download the ZIP](https://github.com/Nand-Vaghasiya/Projects3/archive/refs/heads/main.zip). Run Docker Compose from the extracted root. The default examples need no external model, API key or paid service.
 
 ```sh
 git clone https://github.com/Nand-Vaghasiya/Projects3.git
@@ -51,3 +51,11 @@ python browser_checks.py
 The browser script uses ports 8211–8213 and temporary databases. Stop running demos on those ports first. [Automated runs](https://github.com/Nand-Vaghasiya/Projects3/actions) include the model checks.
 
 [Results and limitations](docs/evaluation.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY.md)
+
+### What to verify first
+
+1. **Drawing review.** Compare ST-103 with its register entry. Correct a value and inspect the exported workbook.
+2. **Video.** Jump to the vest event, mark it for review and raise the minimum duration to six seconds. External camera detection misses important events. See the [detector comparison](docs/evaluation.md#testing-the-optional-camera-adapter) before using any model.
+3. **Documents.** Compare DOC-17 revisions and open the clause cited by the answer. Try a follow-up within the same release.
+
+These are independent learning projects with fictional demonstrations. No live engineering records, operational video, customer data or proprietary drawings are included.

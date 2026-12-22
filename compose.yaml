@@ -2,6 +2,12 @@ x-app: &app
   build: .
   init: true
   restart: "no"
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=3).read()"]
+    interval: 4s
+    timeout: 5s
+    retries: 10
+    start_period: 15s
 services:
   drawings:
     <<: *app

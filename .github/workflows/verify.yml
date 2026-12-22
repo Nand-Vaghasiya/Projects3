@@ -92,25 +92,16 @@ jobs:
       - name: Check formatting and imports
         run: |
           pip install -q ruff==0.14.10
-          ruff check --fix --select I,F .
-          ruff format .
-          npx --yes prettier@3.5.3 --write "*/*.js" "*/*.html" "ui/*.css"
-          git diff --stat
-      - name: Export reviewable formatting changes
-        uses: actions/upload-artifact@v6
-        with:
-          name: formatted-source
-          retention-days: 2
-          path: |
-            *.py
-            */*.py
-            */*.js
-            */*.html
-            ui/*.css
+          ruff check --select I,F .
+          ruff format --check .
+          for script in */*.js; do node --check "$script"; done
       - name: Smoke test the Compose stack
         run: |
-          docker compose up -d --build
+          docker compose up --build --wait --wait-timeout 90 || { docker compose logs; exit 1; }
           for port in 8211 8212 8213; do
-            curl --fail --retry-connrefused --retry 10 --retry-delay 3 "http://127.0.0.1:$port/health"
+            curl --fail --retry-all-errors --retry 10 --retry-delay 3 "http://127.0.0.1:$port/health"
           done
+          curl -fsS -X POST -H "X-Local: review" http://127.0.0.1:8211/sample | python -c 'import json,sys; assert len(json.load(sys.stdin)["items"]) == 10'
+          curl -fsS -X POST -H "X-Local: review" http://127.0.0.1:8212/demo | python -c 'import json,sys; assert len(json.load(sys.stdin)["frames"]) == 72'
+          curl -fsS http://127.0.0.1:8213/issues | python -c 'import json,sys; assert len(json.load(sys.stdin)["issues"]) == 6'
           docker compose down -v

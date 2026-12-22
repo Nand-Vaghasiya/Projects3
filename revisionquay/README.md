@@ -8,7 +8,7 @@ A local engineering document register with release-aware retrieval and cited ans
 
 From the [root](../README.md), run `python -m uvicorn revisionquay.app:app --port 8213` and open [the specification desk](http://127.0.0.1:8213).
 
-1. Ask which form is required for drawing transmittals. Open the citation to see DOC-17 revision 2, clause 1.1.
+1. Ask which form is required for drawing transmittals. Open the citation to see DOC-17 revision 2, clause 1.1. Choose **Ask another question in DOC-17** and ask how long to retain a superseded revision. This carries the document scope forward and searches its current release again.
 2. Choose **Compare revisions**. The current form is DC-24. The archive mentions DC-11 and a draft proposes DC-99. Only revision 2 is active.
 3. Register a text PDF, TXT or Markdown issue with numbered clauses. Start with a draft and verify it is absent from answers. Publish a higher numbered released issue to change the search corpus.
 4. Search one document family, download its evidence as JSON or replay a session question against the latest releases.
