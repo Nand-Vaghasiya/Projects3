@@ -1,0 +1,5 @@
+onnxruntime>=1.19,<2
+opencv-python-headless>=4.10,<5
+transformers>=4.50,<5
+sentencepiece>=0.2,<1
+safetensors>=0.5,<1
