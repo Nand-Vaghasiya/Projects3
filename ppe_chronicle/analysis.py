@@ -92,6 +92,10 @@ def scan(path,synthetic):
         if not weights().exists():
             raise ValueError("Install compatible PPE_ONNX weights to process external footage.")
         frames=[assign(infer(im)) for im in video]
+        if os.getenv("CROP_MODEL"):
+            from .crops import annotate
+            for im,rows in zip(video,frames):
+                annotate(im,rows)
         model="YOLOv8m + YOLOX" if os.getenv("PERSON_ONNX") else "YOLOv8m · ONNX"
     track(frames,FPS)
     return dict(frames=frames,model=model,fps=FPS,width=W,height=H,

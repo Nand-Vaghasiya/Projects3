@@ -9,9 +9,11 @@ Three working prototypes for drawing inspection, video review and specification 
 
 ## Run locally
 
-Use Docker Compose from the repository root. The default examples need no external model, API key or paid service.
+Clone the repository and use Docker Compose from its root. The default examples need no external model, API key or paid service.
 
 ```sh
+git clone https://github.com/Nand-Vaghasiya/Projects3.git
+cd Projects3
 docker compose up --build
 ```
 
@@ -48,4 +50,4 @@ python browser_checks.py
 
 The browser script uses ports 8211–8213 and temporary databases. Stop running demos on those ports first. [Automated runs](https://github.com/Nand-Vaghasiya/Projects3/actions) include the model checks.
 
-[MIT license](LICENSE) · [Third-party notices](THIRD_PARTY.md)
+[Results and limitations](docs/evaluation.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY.md)

@@ -45,7 +45,8 @@ def add(db,code,rev,title,state,pages):
             clauses.append((ref,page,text))
     if not 1<=len(clauses)<=150:
         raise ValueError("Supply 1–150 nonempty lines.")
-    db.execute("BEGIN IMMEDIATE") if not db.in_transaction else None
+    if not db.in_transaction:
+        db.execute("BEGIN IMMEDIATE")
     if db.execute("SELECT COUNT(*) FROM clauses").fetchone()[0]+len(clauses)>1400:
         raise ValueError("Local index full.")
     try:

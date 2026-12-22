@@ -2,7 +2,10 @@ name: Verify engineering applications
 concurrency:
   group: engineering-${{ github.ref }}
   cancel-in-progress: true
-on: [push, workflow_dispatch]
+on:
+  push:
+    paths-ignore: ['**/*.md', 'docs/*.png']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -52,6 +55,8 @@ jobs:
           curl -fsSL --retry 2 --max-time 120 https://huggingface.co/opencv/object_detection_yolox/resolve/main/object_detection_yolox_2022nov.onnx -o "$PERSON_ONNX"
           echo "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063  $PERSON_ONNX" | sha256sum -c -
           python -m ppe_chronicle.benchmark /tmp/validation.zip
+          python -m ppe_chronicle.crops /tmp/validation.zip /tmp/gear-crops.pt
+          CROP_MODEL=/tmp/gear-crops.pt python -m tests.integration
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -76,3 +81,36 @@ jobs:
           name: previews
           path: artifacts/*.png
           retention-days: 5
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check formatting and imports
+        run: |
+          pip install -q ruff==0.14.10
+          ruff check --fix --select I,F .
+          ruff format .
+          npx --yes prettier@3.5.3 --write "*/*.js" "*/*.html" "ui/*.css"
+          git diff --stat
+      - name: Export reviewable formatting changes
+        uses: actions/upload-artifact@v6
+        with:
+          name: formatted-source
+          retention-days: 2
+          path: |
+            *.py
+            */*.py
+            */*.js
+            */*.html
+            ui/*.css
+      - name: Smoke test the Compose stack
+        run: |
+          docker compose up -d --build
+          for port in 8211 8212 8213; do
+            curl --fail --retry-connrefused --retry 10 --retry-delay 3 "http://127.0.0.1:$port/health"
+          done
+          docker compose down -v

@@ -1,5 +1,4 @@
 """Optional local transformer embeddings and generation. No remote inference."""
-import os
 from functools import lru_cache
 import numpy as np
 

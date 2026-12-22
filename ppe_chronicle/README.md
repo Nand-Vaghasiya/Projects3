@@ -39,3 +39,13 @@ Use a non-sensitive, authorized fast-start MP4 under 24 MB. Only the first 15 se
 ### Person detection option
 
 Set `PERSON_ONNX` to an authorized local copy of the [OpenCV Zoo YOLOX model](https://huggingface.co/opencv/object_detection_yolox) alongside `PPE_ONNX`. This replaces the person boxes while retaining the PPE model for gear observations. The detector check in [the workflow](../.github/workflows/verify.yml) shows exact URLs and expected digests.
+
+### Optional labeled-crop experiment
+
+Using an authorized copy of the [Construction-PPE archive](https://docs.ultralytics.com/datasets/detect/construction-ppe/), run the following from the repository root.
+
+```sh
+python -m ppe_chronicle.crops /path/to/construction-ppe.zip .local/gear-crops.pt
+```
+
+The CNN learns separate helmet and vest absence scores on upper-body regions. Training uses the training split and links explicit gear annotations to person boxes. Unlabeled attributes contribute zero loss. The validation results depend on these heuristic associations and use known person boxes. To include these uncalibrated scores in the JSON export for external footage, set `CROP_MODEL` to the path of your trusted local checkpoint. Scores never trigger events. No weights or camera imagery are committed.

@@ -6,8 +6,6 @@ import re
 import subprocess
 import uuid
 from collections import Counter
-from pathlib import Path
-from typing import Annotated
 
 from PIL import Image
 import xlsxwriter
