@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ValveLoom · Drawing review</title><link rel="stylesheet" href="/ui/base.css"><script defer src="/ui/base.js"></script><script defer src="/desk.js"></script></head>
+<body class="drawing"><header><nav><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2" aria-hidden="true"><path d="M2 16h5m18 0h5M7 7l18 18V7L7 25Z M16 16V4h5M11 4h5"/></svg>ValveLoom</div><small>Local workspace</small><a target="_blank" rel="noopener" href="/docs">API reference ↗</a></nav></header>
+<main><div class="spread"><div><div class="kicker">Piping & instrumentation</div><h1>Drawing review</h1></div><div class="tools"><button id="sample">Load example</button><button id="new" class="primary">Import sheet</button><a class="button" id="xlsx">Export MTO ↓</a></div></div>
+<div id="metrics" class="metrics">Reading example drawing…</div>
+<div class="grid" id="panel" hidden><div class="stack">
+<div class="card stack"><div class="spread"><h2>Symbol map</h2><div class="tools"><span class="pill" id="model"></span><button id="lines">Hide links</button></div></div>
+<div class="board" style="background:#f6faf9;border:1px solid var(--line);border-radius:8px"><canvas id="sheet" style="cursor:pointer" aria-label="Piping drawing. Use the register below for keyboard selection."></canvas></div>
+<div class="spread"><small>Select a symbol to inspect its tag and connections.</small><span class="warn">Amber · check required</span></div></div>
+<div class="card stack"><div class="spread"><h2>Tag register</h2><button id="filter">Show exceptions</button></div><div class="scroll"><table><thead><tr><th>Tag</th><th>Detected type</th><th>Original score</th><th>Review</th></tr></thead><tbody id="rows"></tbody></table></div></div></div>
+<aside class="stack"><form id="edit" class="card stack"><div class="spread"><h2>Inspect component</h2><span id="rev" class="pill"></span></div><div id="expected" class="soft"></div>
+<label>Tag<input id="tag" required maxlength="32" pattern="[A-Z0-9/\-]+"></label><label>Component<select id="kind"></select></label>
+<label>Reason for change<input id="reason" required placeholder="Checked against register" maxlength="150"></label>
+<button id="save" class="primary">Save correction</button><small id="adjacent"></small></form>
+<div class="card stack"><div class="spread"><h2>Preliminary counts</h2><button class="plain" id="json">Graph ↓</button></div><div id="counts" class="stack"></div><p id="missing" class="warn"></p></div>
+<small>Training drawings only. Quantities include unresolved detections. Verify against the original drawing.</small></aside></div>
+<dialog id="dialog"><form class="stack" id="import"><div class="spread"><h2>New inspection</h2><button type="button" data-close>Close</button></div>
+<p>Use horizontal inline symbols, 27–78 pixels wide, with a tag directly above each symbol.</p>
+<div class="tools"><a class="button" href="/example/sample.png" download>Example PNG</a><a class="button" href="/example/register.csv" download>Register CSV</a></div>
+<label>PNG, JPG or PDF · first page<input type="file" accept=".png,.jpg,.jpeg,.pdf" name="drawing" required></label>
+<label>Optional tag register<input type="file" accept=".csv" name="register_file"></label>
+<button class="primary" id="analyze">Read drawing</button></form></dialog>
+<footer>Local prototype · Simple horizontal runs only. Component counts exclude pipe length, fittings and construction quantities.</footer></main><div id="message" role="status"></div></body></html>

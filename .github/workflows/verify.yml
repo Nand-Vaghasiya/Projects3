@@ -1,4 +1,7 @@
 name: Verify engineering applications
+concurrency:
+  group: engineering-${{ github.ref }}
+  cancel-in-progress: true
 on: [push, workflow_dispatch]
 permissions:
   contents: read
@@ -9,7 +12,8 @@ jobs:
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '2'
-      OMP_THREAD_LIMIT: '1'
+      MKL_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
       HF_HUB_DISABLE_XET: '1'
       HF_HUB_DISABLE_TELEMETRY: '1'
     steps:
@@ -25,10 +29,16 @@ jobs:
           pip install -q -r requirements.txt -r models.txt
       - name: Train and evaluate inline symbol CNN
         run: |
-          python -m valveloom.train
+          timeout 120 python -m valveloom.train
           python -m valveloom.evaluate
+      - name: Train and evaluate PPE classifiers
+        run: |
+          timeout 120 python -m ppe_chronicle.train
+          python -m ppe_chronicle.evaluate
       - name: Check local transformer inference
-        run: python -m revisionquay.models
+        run: |
+          python -m revisionquay.models
+          EMBEDDINGS=minilm GENERATOR=flan python -m revisionquay.evaluate
       - name: Check optional PPE adapter on a blank frame
         if: always()
         env:
